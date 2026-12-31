@@ -1,0 +1,19 @@
+# Generated video and media assets
+video-generator/output/*
+!video-generator/output/.gitkeep
+assets/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.m4a
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Whisper model/cache files
+.cache/
