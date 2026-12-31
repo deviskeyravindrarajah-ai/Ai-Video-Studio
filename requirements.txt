@@ -1,2 +1,3 @@
 # FFmpeg is installed separately as an operating-system package.
 openai-whisper
+edge-tts
