@@ -1,0 +1,18 @@
+{
+  "title": "My First Short",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "output": "video-generator/output/my-first-short.mp4",
+  "subtitles": "subtitles/whisper/narration.srt",
+  "scenes": [
+    {
+      "file": "assets/scenes/scene-01.mp4",
+      "duration": 8
+    },
+    {
+      "file": "assets/scenes/scene-02.mp4",
+      "duration": 8
+    }
+  ]
+}
