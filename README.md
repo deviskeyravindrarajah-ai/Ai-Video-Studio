@@ -1,50 +1,35 @@
 # AI Video Studio
 
-An open-source starter project for creating AI-assisted videos, including vertical Shorts/Reels, with scene-based editing, voice transcription, subtitles, and final rendering.
+An open-source starter project for AI-assisted videos, including vertical Shorts/Reels, scene-based editing, speech transcription, subtitles, and rendering.
 
 ## Core tools
+- [HyperFrames](https://github.com/heygen-com/hyperframes) — HTML/CSS/JavaScript video composition.
+- [FFmpeg](https://github.com/FFmpeg/FFmpeg) — media processing, encoding, and export.
+- [Whisper](https://github.com/openai/whisper) — multilingual speech recognition and subtitle generation.
 
-- **[HyperFrames](https://github.com/heygen-com/hyperframes)** — programmatic, HTML-based video composition and scene layouts.
-- **[FFmpeg](https://github.com/FFmpeg/FFmpeg)** — media processing, encoding, audio/video assembly, and export.
-- **[Whisper](https://github.com/openai/whisper)** — speech recognition and subtitle/transcript generation.
+This repository integrates upstream tools; it does not copy their source code.
 
-These are upstream dependencies; this repository documents and integrates them rather than copying their source code.
+## Implemented
+- JSON scene manifest with clip order, duration, dimensions, frame rate, and optional SRT subtitles.
+- FFmpeg renderer that normalizes clips to vertical video and joins them into MP4.
+- Whisper helper to generate SRT subtitles.
+- Setup guide: [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md).
 
-## Project layout
-
+## Project structure
 ```text
 .
 ├── README.md
-├── repositories/
-│   └── dependencies.md
-├── docs/
-│   └── roadmap.md
+├── requirements.txt
+├── repositories/dependencies.md
+├── docs/{GETTING_STARTED.md,roadmap.md}
 ├── video-generator/
-│   ├── scripts/
-│   ├── templates/
+│   ├── project.example.json
+│   ├── scripts/render.py
 │   └── output/
-├── subtitles/
-│   └── whisper/
-└── rendering/
-    └── ffmpeg/
+└── subtitles/whisper/transcribe.py
 ```
 
-## Intended first workflow
-
-1. Write a short script and split it into scenes.
-2. Prepare or generate one visual clip per scene.
-3. Transcribe spoken audio with Whisper and create subtitle files.
-4. Compose scenes, titles, and subtitles with HyperFrames.
-5. Render the finished video with FFmpeg.
-
-## First target
-
-A vertical 9:16 video suitable for YouTube Shorts, Instagram Reels, and Facebook Reels. Scene duration and language are configurable; an initial test can use short 8-second scenes.
-
 ## Status
+The first local render/transcription pipeline is in place. HyperFrames animated composition and an end-to-end sample video are next.
 
-Starter structure and dependency documentation. Integration scripts and the first sample video are the next milestones.
-
-## Licensing
-
-Each dependency has its own license and usage conditions. Review the upstream project licenses before redistributing or deploying them.
+Review each upstream dependency's license and usage terms before redistribution or deployment.
