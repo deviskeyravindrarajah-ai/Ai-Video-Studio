@@ -1,0 +1,2 @@
+# Whisper is optional; FFmpeg must be installed separately on the operating system.
+openai-whisper
